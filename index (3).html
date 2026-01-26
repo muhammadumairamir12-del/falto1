@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmed Nawas Kryana Store - Online Grocery & General Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* General Styles */
+        :root {
+            --primary-color: #28a745; /* Green */
+            --secondary-color: #1e7e34; /* Darker Green */
+            --accent-color: #007bff; /* Blue for call, etc. */
+            --text-color: #333;
+            --light-bg: #f8f8f8;
+            --dark-bg: #2c3e50;
+            --white: #ffffff;
+            --light-gray: #ecf0f1;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark-bg);
+            margin-bottom: 0.5em;
+        }
+
+        p {
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: color 0.3s ease;
+        }
+        a:hover {
+            color: var(--secondary-color);
+        }
+
+        .urdu-word {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            font-size: 1.05em; /* Slightly larger for emphasis */
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--white);
+            padding: 15px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        .logo span {
+            color: var(--text-color);
+            margin-left: 5px;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+            color: var(--white);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .hero-background-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            animation: fadeinout 18s infinite; /* Adjusted for 3 images, 6s each */
+            filter: brightness(0.6);
+            transition: opacity 1s ease-in-out;
+        }
+        .hero-background-slider:nth-child(1) {
+            background-image: url('https://i.ibb.co/tThdqhFd/Whats-App-Image-2026-01-26-at-10-37-49-PM.jpg'); /* Umair Ahmad */
+            animation-delay: 0s;
+        }
+        .hero-background-slider:nth-child(2) {
+            background-image: url('https://i.ibb.co/KcBPpgfQ/Whats-App-Image-2026-01-26-at-10-37-48-PM.jpg'); /* Shop Interior */
+            animation-delay: 6s;
+        }
+        .hero-background-slider:nth-child(3) {
+            background-image: url('https://media.istockphoto.com/id/2171819160/photo/aisle-with-no-people-at-a-wholesale-supermarket.jpg?s=612x612&w=0&k=20&c=8BC-qg0ZTq_BrZB3hNl7jL4pHyrw6tPBMrRuEfepcj8='); /* Generic Products */
+            animation-delay: 12s;
+        }
+
+        @keyframes fadeinout {
+            0% { opacity: 0; }
+            8% { opacity: 1; } /* Fade in */
+            30% { opacity: 1; } /* Stay visible */
+            38% { opacity: 0; } /* Fade out */
+            100% { opacity: 0; } /* Remain hidden */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 12px;
+            max-width: 90%;
+        }
+
+        .hero-content h1 {
+            font-size: 3.8em;
+            margin-bottom: 10px;
+            color: var(--white);
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.6em;
+            margin-bottom: 30px;
+            color: var(--light-gray);
+            font-family: 'Noto Nastaliq Urdu', 'Poppins', sans-serif;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .hero-content .owner-son-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 25px;
+            flex-wrap: wrap;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hero-content .owner-son-info img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 4px solid var(--primary-color);
+            margin-right: 15px;
+            object-fit: cover;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+
+        .hero-content .owner-son-info span {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: var(--white);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 70px 0;
+            background-color: var(--white);
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden; /* For any internal animations */
+        }
+        section:nth-of-type(even) {
+            background-color: var(--light-bg); /* Alternate background for visual break */
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: 2.8em;
+            margin-bottom: 50px;
+            position: relative;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+        section h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -15px;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background-color: var(--secondary-color);
+            border-radius: 3px;
+        }
+
+        /* About Us */
+        .about-content {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .about-text {
+            flex: 2;
+            min-width: 320px;
+            line-height: 1.8;
+            font-size: 1.1em;
+            color: #555;
+        }
+        .about-text p span.urdu-word {
+            font-size: 1.15em;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 280px;
+            text-align: center;
+        }
+        .about-image figure {
+            margin: 0;
+            padding: 0;
+        }
+        .about-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+        }
+        .about-image figcaption {
+            margin-top: 15px;
+            font-weight: 600;
+            color: var(--dark-bg);
+            font-size: 1.2em;
+        }
+
+        /* Products Section */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 1px solid #eee;
+        }
+
+        .product-card h3 {
+            font-size: 1.4em;
+            margin: 20px 0 10px;
+            color: var(--primary-color);
+            padding: 0 15px;
+        }
+
+        .product-card p {
+            padding: 0 15px 20px;
+            color: #777;
+            font-size: 0.95em;
+        }
+
+        /* Gallery/Customers Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            justify-content: center;
+        }
+
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+        }
+        .gallery-item figcaption {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 12px;
+            font-size: 1em;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* Store Timings Section */
+        .timings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .timing-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 5px solid var(--primary-color);
+        }
+        .timing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        .timing-card h3 {
+            color: var(--primary-color);
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        .timing-card p {
+            font-size: 1.05em;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        /* Testimonials Section */
+        .testimonials-slider {
+            display: flex;
+            overflow-x: auto; /* Enables horizontal scrolling if many cards */
+            scroll-snap-type: x mandatory;
+            padding-bottom: 20px; /* Space for scrollbar */
+            gap: 25px;
+            justify-content: flex-start; /* Align items to start for scroll */
+        }
+        /* Hide scrollbar for aesthetic purposes, but keep functionality */
+        .testimonials-slider::-webkit-scrollbar {
+            display: none;
+        }
+        .testimonials-slider {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+        .testimonial-card {
+            flex: 0 0 380px; /* Fixed width for each card */
+            scroll-snap-align: start;
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid var(--primary-color);
+        }
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        .testimonial-card i.fa-quote-left {
+            font-size: 2.5em;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: block;
+        }
+        .testimonial-card p {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        .testimonial-card .customer-name {
+            font-weight: 600;
+            color: var(--dark-bg);
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        .testimonial-card .stars {
+            color: #f39c12; /* Star color */
+            font-size: 1.1em;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .contact-info {
+            text-align: center;
+            font-size: 1.15em;
+            color: #555;
+        }
+
+        .contact-info p {
+            margin: 12px 0;
+        }
+        .contact-info a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        .map-container {
+            width: 100%;
+            max-width: 800px;
+            height: 450px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Developer Section */
+        .developer-section {
+            background-color: var(--dark-bg);
+            color: var(--light-gray);
+            padding: 80px 0;
+            margin-bottom: 0; /* No margin at the bottom before footer */
+            border-radius: 0; /* Full width */
+            box-shadow: none;
+        }
+        .developer-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        .developer-section p {
+            font-size: 1.05em;
+            color: #ccc;
+        }
+
+        .developer-content {
+            display: flex;
+            gap: 50px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .developer-info {
+            flex: 2;
+            min-width: 320px;
+        }
+
+        .developer-card {
+            flex: 1;
+            min-width: 300px;
+            background-color: #3a4b5c; /* Slightly lighter dark background */
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            border-top: 5px solid var(--primary-color);
+        }
+        .developer-card h4 {
+            color: var(--white);
+            font-size: 1.6em;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .dev-contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+        .dev-contact-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .dev-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            color: var(--white);
+        }
+        .dev-icon.phone { background-color: var(--accent-color); }
+        .dev-icon.whatsapp { background-color: #25D366; }
+        .dev-icon.email { background-color: #dc3545; } /* Red for email */
+
+        .dev-info h6 {
+            margin: 0;
+            color: var(--primary-color);
+            font-size: 1.1em;
+        }
+        .dev-info p {
+            margin: 0;
+            color: var(--light-gray);
+            font-size: 0.95em;
+        }
+
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-bg);
+            color: var(--light-gray);
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+
+        footer .container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 200px;
+            text-align: left;
+        }
+
+        footer h4 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+
+        footer ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        footer ul li {
+            margin-bottom: 10px;
+        }
+
+        footer ul li a {
+            color: var(--light-gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        footer ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            font-size: 0.9em;
+            color: #aaa;
+        }
+        .footer-bottom .urdu-word {
+            color: var(--primary-color);
+            font-weight: normal;
+        }
+
+
+        /* Floating Contact Buttons */
+        .floating-contact-buttons {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .floating-contact-buttons a {
+            display: block;
+            width: 60px;
+            height: 60px;
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            text-decoration: none;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .floating-contact-buttons a.whatsapp {
+            background-color: #25D366; /* WhatsApp Green */
+        }
+        .floating-contact-buttons a.call {
+            background-color: var(--accent-color); /* Call Blue */
+        }
+
+        .floating-contact-buttons a:hover {
+            transform: scale(1.15);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 3em;
+            }
+            .hero-content p {
+                font-size: 1.4em;
+            }
+            .about-content, .developer-content {
+                flex-direction: column;
+                align-items: center;
+            }
+            .about-text, .about-image, .developer-info, .developer-card {
+                width: 100%;
+                max-width: 600px;
+            }
+            .footer-col {
+                text-align: center;
+            }
+            .footer-col ul li a {
+                justify-content: center;
+            }
+            .testimonials-slider {
+                justify-content: flex-start; /* Keep scrolling behavior */
+            }
+        }
+
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+            }
+            nav ul {
+                margin-top: 20px;
+            }
+            nav ul li {
+                margin: 5px 12px;
+            }
+            .hero-content h1 {
+                font-size: 2.5em;
+            }
+            .hero-content p {
+                font-size: 1.2em;
+            }
+            .hero-content .owner-son-info img {
+                width: 70px;
+                height: 70px;
+            }
+            .hero-content .owner-son-info span {
+                font-size: 1.1em;
+            }
+            section h2 {
+                font-size: 2.2em;
+            }
+            .product-grid, .gallery-grid, .timings-grid {
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            }
+            .map-container {
+                height: 350px;
+            }
+            .floating-contact-buttons a {
+                width: 50px;
+                height: 50px;
+                font-size: 25px;
+            }
+            .testimonial-card {
+                flex: 0 0 300px; /* Adjust card width for smaller screens */
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            .logo {
+                font-size: 24px;
+            }
+            nav ul li {
+                margin: 5px 8px;
+                font-size: 0.9em;
+            }
+            .hero-section {
+                height: 500px;
+            }
+            .hero-content h1 {
+                font-size: 2em;
+            }
+            .hero-content p {
+                font-size: 1em;
+            }
+            .hero-content .owner-son-info img {
+                width: 50px;
+                height: 50px;
+                margin-right: 10px;
+            }
+            .hero-content .owner-son-info span {
+                font-size: 0.9em;
+            }
+            section h2 {
+                font-size: 1.8em;
+                margin-bottom: 40px;
+            }
+            .product-grid, .gallery-grid, .timings-grid {
+                grid-template-columns: 1fr; /* Single column layout */
+            }
+            .about-text, .developer-info, .developer-card {
+                min-width: unset;
+            }
+            .map-container {
+                height: 280px;
+            }
+            .floating-contact-buttons {
+                right: 15px;
+                bottom: 15px;
+                gap: 12px;
+            }
+            .floating-contact-buttons a {
+                width: 45px;
+                height: 45px;
+                font-size: 22px;
+            }
+            .testimonial-card {
+                flex: 0 0 90%; /* Take almost full width */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Contact Buttons -->
+    <div class="floating-contact-buttons">
+        <a href="https://wa.me/923060069136" target="_blank" class="whatsapp" title="WhatsApp Us">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="tel:+923292508081" class="call" title="Call Us">
+            <i class="fas fa-phone-alt"></i>
+        </a>
+    </div>
+
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <a href="#home" class="logo">Ahmed Nawas <span>Kryana Store</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#timings">Timings</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-background-slider"></div>
+        <div class="hero-background-slider"></div>
+        <div class="hero-background-slider"></div>
+
+        <div class="hero-content">
+            <h1>AHMED NAWAS KRYANA STORE</h1>
+            <p>آپ کی ہر ضرورت پوری کرنے کے لیے <span class="urdu-word">تازہ، معیاری اور بہترین</span> مصنوعات!</p>
+            <div class="owner-son-info">
+                <img src="https://i.ibb.co/tThdqhFd/Whats-App-Image-2026-01-26-at-10-37-49-PM.jpg" alt="Umair Ahmad">
+                <span>UMAIR AHMAD</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="about-section container">
+        <h2>About Our Store <span class="urdu-word">(ہمارے بارے میں)</span></h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Welcome to Ahmed Nawas Kryana Store, your one-stop shop for all your daily needs. We are dedicated to providing the freshest and highest quality products to our valued customers. From essential groceries and household items to specialized animal feed and a wide variety of seeds, we ensure everything you need is available under one roof. Our commitment is to quality, affordability, and exceptional customer service.</p>
+                <p>Founded by **AHMED NAWAZ**, our store has been serving the community with trust and dedication. We believe in building lasting relationships with our customers by offering a reliable and pleasant shopping experience. Explore our wide range of products and experience the convenience of shopping with us.</p>
+            </div>
+            <div class="about-image">
+                <figure>
+                    <img src="https://i.ibb.co/1GPHBhtN/Whats-App-Image-2026-01-26-at-10-37-54-PM.jpg" alt="Ahmed Nawaz - Owner">
+                    <figcaption>AHMED NAWAZ (Owner)</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section container">
+        <h2>Our Products <span class="urdu-word">(ہماری مصنوعات)</span></h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://media.istockphoto.com/id/2190574556/photo/empty-cart-in-supermarket-aisle.jpg?s=2048x2048&w=is&k=20&c=X1tn9TIKFBmtrPWQV4B4zziNPKzN-ztCENhwykhBNI8=" alt="Groceries">
+                <h3>Food & Groceries</h3>
+                <p>A wide selection of fresh fruits, vegetables, grains, spices, and all your kitchen essentials.</p>
+            </div>
+            <div class="product-card">
+                <img src="https://media.istockphoto.com/id/1376700269/photo/empty-grocery-cart-in-an-empty-supermarket.jpg?s=2048x2048&w=is&k=20&c=PFIOEqxkNcBgXvmPGnchfCUvkumzQ7u550hNTGAcuBc=" alt="Household Items">
+                <h3>Household Essentials</h3>
+                <p>Cleaning supplies, personal care items, and other general store products for your home.</p>
+            </div>
+            <div class="product-card">
+                <img src="https://media.istockphoto.com/id/2237327242/photo/ethiopia-addis-abeba-merkato-green-coffee-beans.jpg?s=2048x2048&w=is&k=20&c=EtwT7KQRk4FFl1JrfSbqAL2hB2cc9KNQzdgZo3VrmHQ=" alt="Animal Feed">
+                <h3>Animal Feed <span class="urdu-word">(ونڈا / کھل)</span></h3>
+                <p>High-quality feed (Wanda / Khal) for various animals, ensuring their health and growth.</p>
+            </div>
+            <div class="product-card">
+                <img src="https://media.istockphoto.com/id/2191697396/photo/central-market.jpg?s=2048x2048&w=is&k=20&c=kcJgwq7uxX6tWEQEgkmUwDKuc2_ZahTOxxgAf3YXG3U=" alt="Seeds">
+                <h3>All Types of Seeds</h3>
+                <p>Agricultural seeds, vegetable seeds, and flower seeds for farmers and gardening enthusiasts.</p>
+            </div>
+            <div class="product-card">
+                <img src="https://media.istockphoto.com/id/2207936664/photo/mid-adult-caucasian-female-smiling-while-grocery-shopping-in-a-bright-supermarket-aisle.jpg?s=612x612&w=0&k=20&c=FfdC0hKL8U9lio4Bib2Y-fpq4BGMtFENqhtBk9EjAkE=" alt="General Items">
+                <h3>General Store Items</h3>
+                <p>A wide variety of miscellaneous daily necessities and general store products.</p>
+            </div>
+            <div class="product-card">
+                <img src="https://media.istockphoto.com/id/2215927722/photo/fruits-and-vegetables-for-sale-in-supermarket.jpg?s=612x612&w=0&k=20&c=kFE1ZVCHwU9SOsY6PHCyLe4aq3nt7kYK1bGui57e5zw=" alt="Fresh Produce">
+                <h3>Fresh Fruits & Vegetables</h3>
+                <p>Seasonal fresh fruits and vegetables, directly sourced for quality and taste.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery / Our Customers Section -->
+    <section id="gallery" class="gallery-section container">
+        <h2>Our Gallery & Happy Customers</h2>
+        <div class="gallery-grid">
+            <figure class="gallery-item">
+                <img src="https://i.ibb.co/KcBPpgfQ/Whats-App-Image-2026-01-26-at-10-37-48-PM.jpg" alt="Shop Interior">
+                <figcaption>Inside Our Store <span class="urdu-word">(اندرونِ دکان)</span></figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="https://media.istockphoto.com/id/2192299416/photo/couple-shopping-in-supermarket.jpg?s=612x612&w=0&k=20&c=GU6Ygil-vjhIPa6l2VwrSYAG-9r1pVjQ0w0qHlKh5G4=" alt="Happy Customer Couple">
+                <figcaption>Happy Shoppers</figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="https://media.istockphoto.com/id/2196613795/photo/ai-powered-mock-up-cctv-footage-in-supermarket-people-shopping-in-a-grocery-store-multiple.jpg?s=612x612&w=0&k=20&c=mqJZ-0qVwn73vD_vPNvSjNxDHk-TgvrqarCsgmzNOtM=" alt="Young Girl Shopping">
+                <figcaption>Enjoying Our Products</figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="https://media.istockphoto.com/id/169873694/video/portrait-of-family-business-owners-in-organic-shop.avif?s=640x640&k=20&c=K77yN0fL7hPP2s_oirlZpAMcNy3ypGHsA8Xl8R3w4dU=" alt="Farmer">
+                <figcaption>Farmers Trust Our Seeds</figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="https://media.istockphoto.com/id/2186872091/photo/cashier-scanning-groceries-at-the-supermarket-checkout.jpg?s=2048x2048&w=is&k=20&c=15RlnTV4VxdtG9WFRYtwAw7ClazVyOkIsvlm9aG_iIM=" alt="Cashier Service">
+                <figcaption>Efficient Checkout</figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="https://media.istockphoto.com/id/2214750916/photo/portrait-of-happy-woman-buying-groceries-in-supermarket-and-looking-at-camera-purchasing.jpg?s=612x612&w=0&k=20&c=c37Nc5lwPlFJBuDrlsvujYzpUO2OYh5i4s17ZcsoXv0=" alt="Grocery Aisles">
+                <figcaption>Organized Aisles <span class="urdu-word">(منظم شیلف)</span></figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="https://media.istockphoto.com/id/2175431347/photo/beautiful-woman-enjoying-purchase-at-the-supermarket.jpg?s=612x612&w=0&k=20&c=m8BXYVzF4fkPJz3esm_vTgwTrTMRhlPLIItu5PTW2Jk=" alt="Customer selecting produce">
+                <figcaption>Fresh Produce Selection</figcaption>
+            </figure>
+            <figure class="gallery-item">
+                <img src="https://media.istockphoto.com/id/2187663863/photo/close-up-of-a-customers-hand-holding-a-shopping-trolley-in-the-sweets-and-candies-section.jpg?s=612x612&w=0&k=20&c=iqUCT10K3SgRTAckNNMcm4DOVVsA-WtwoFYo10cgoxw=" alt="Friendly Staff">
+                <figcaption>Our Friendly Staff</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- Store Timings Section -->
+    <section id="timings" class="timings-section container">
+        <h2>Store Timings <span class="urdu-word">(دکان کے اوقات)</span></h2>
+        <div class="timings-grid">
+            <div class="timing-card">
+                <h3>Summer Timings</h3>
+                <p>Monday - Thursday: 7:00 AM - 8:00 PM</p>
+                <p>Saturday - Sunday: 8:00 AM - 7:00 PM</p>
+            </div>
+            <div class="timing-card">
+                <h3>Winter Timings</h3>
+                <p>Monday - Thursday: 8:00 AM - 7:00 PM</p>
+                <p>Saturday - Sunday: 9:00 AM - 6:00 PM</p>
+            </div>
+            <div class="timing-card">
+                <h3>Friday Timings</h3>
+                <p>10:00 AM - 1:00 PM (Closed for Juma Prayer)</p>
+                <p>3:00 PM - 8:00 PM</p>
+            </div>
+            <div class="timing-card">
+                <h3>Public Holidays</h3>
+                <p>Please check our social media or call for special holiday hours.</p>
+                <p>We are here for you! <span class="urdu-word">(ہم آپ کے لیے حاضر ہیں!)</span></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Testimonials Section -->
+    <section id="testimonials" class="testimonials-section container">
+        <h2>What Our Customers Say <span class="urdu-word">(گاہکوں کے تاثرات)</span></h2>
+        <div class="testimonials-slider">
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left"></i>
+                <p>"Ahmed Nawas Kryana Store provides the freshest groceries. Their selection of vegetables is always top-notch, and the staff is very helpful. Highly recommended!"</p>
+                <div class="customer-name">- Fatima Khan</div>
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left"></i>
+                <p>"I regularly buy animal feed from here. The quality of Wanda and Khal is excellent, and my livestock are thriving. Plus, the prices are very reasonable."</p>
+                <div class="customer-name">- Ali Raza (Farmer)</div>
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left"></i>
+                <p>"A complete general store! I find everything I need, from kitchen supplies to cleaning products. The convenience and variety are unmatched in the area."</p>
+                <div class="customer-name">- Sana Tariq</div>
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left"></i>
+                <p>"The best place for seeds for my garden. They have a wide variety, and the germination rate is always good. My crops have never been better!"</p>
+                <div class="customer-name">- Naveed Ahmed (Gardener)</div>
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                </div>
+            </div>
+             <div class="testimonial-card">
+                <i class="fas fa-quote-left"></i>
+                <p>"Excellent customer service and always stocked with fresh items. Ahmed Nawas Kryana Store is my go-to for daily essentials. Highly recommended for everyone!"</p>
+                <div class="customer-name">- Aisha R.</div>
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="contact-section container">
+        <h2>Contact Us <span class="urdu-word">(ہم سے رابطہ کریں)</span></h2>
+        <div class="contact-content">
+            <div class="contact-info">
+                <p>Have questions or need assistance? Reach out to us!</p>
+                <p><strong>WhatsApp:</strong> <a href="https://wa.me/923060069136" target="_blank">0306-0069136</a></p>
+                <p><strong>Call Us:</strong> <a href="tel:+923292508081">0329-2508081</a></p>
+                <p><strong>Email:</strong> <a href="mailto:info@ahmednawaskryanastore.com">info@ahmednawaskryanastore.com</a> (Example Email)</p>
+            </div>
+            <div class="map-container">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d525.9529465151207!2d71.44004941702882!3d30.07499029468419!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x393b3b302e89b663%3A0xee05721878e92994!2sRana%20Abid%20Pan%20Shop.!5e0!3m2!1sen!2s!4v1769450427111!5m2!1sen!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Developer Section -->
+    <section id="developer" class="developer-section">
+        <div class="container">
+            <h2>Our Digital Architects <span class="urdu-word">(ہمارے ڈیجیٹل معمار)</span></h2>
+            <div class="developer-content">
+                <div class="developer-info">
+                    <p>
+                        This comprehensive digital solution, including this website, was meticulously planned, designed, and developed by **Muhammad Umair & Team**.
+                        We specialize in creating professional, high-performance websites, innovative mobile applications, and tailored custom software solutions. Our focus remains steadfast on optimizing performance, ensuring clarity, and delivering tangible business results. We are dedicated to providing high-quality, user-friendly, and impactful digital experiences that exceed expectations.
+                    </p>
+                </div>
+
+                <div class="developer-card">
+                    <h4>Contact Development Team</h4>
+
+                    <div class="dev-contact-item">
+                        <div class="dev-icon phone">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="dev-info">
+                            <h6>Muhammad Umair (Call)</h6>
+                            <p>+92 304 9472735</p>
+                        </div>
+                    </div>
+
+                    <div class="dev-contact-item">
+                        <div class="dev-icon whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="dev-info">
+                            <h6>Team Support, Ayesha Malik (WhatsApp)</h6>
+                            <p>+92 318 4195665</p>
+                        </div>
+                    </div>
+
+                    <div class="dev-contact-item">
+                        <div class="dev-icon email">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="dev-info">
+                            <h6>Email Support</h6>
+                            <p>muhammadumairamir12@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="#products">Groceries</a></li>
+                    <li><a href="#products">Household</a></li>
+                    <li><a href="#products">Animal Feed</a></li>
+                    <li><a href="#products">Seeds</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="#"><i class="fab fa-facebook-f"></i> Facebook</a></li>
+                    <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <p>Address: Near Rana Abid Pan Shop, <br>Chowk Katchery, Multan, Pakistan</p>
+                <p>Phone: <a href="tel:+923292508081">0329-2508081</a></p>
+                <p>Email: <a href="mailto:info@ahmednawaskryanastore.com">info@ahmednawaskryanastore.com</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Ahmed Nawas Kryana Store. All rights reserved. <span class="urdu-word">شکریہ!</span></p>
+        </div>
+    </footer>
+
+</body>
+</html>
